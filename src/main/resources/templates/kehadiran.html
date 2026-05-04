@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        .container { display: flex; gap: 20px; padding: 20px; }
+        .column { flex: 1; border: 1px solid #ccc; padding: 15px; border-radius: 8px; }
+        
+        .tidak-hadir { background-color: #ffebee; } 
+        .hadir { background-color: #e8f5e9; } 
+        
+        h3 { text-align: center; font-family: sans-serif; }
+
+        table { width: 100%; border-collapse: collapse; background-color: white; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="column hadir">
+        <h3>HADIR</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="mhs : ${hadir}">
+                    <td th:text="${mhs.nim}">NIM</td>
+                    <td th:text="${mhs.nama}">Nama Mahasiswa</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="column tidak-hadir">
+        <h3>TIDAK HADIR</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="mhs : ${tidakHadir}">
+                    <td th:text="${mhs.nim}">NIM</td>
+                    <td th:text="${mhs.nama}">Nama Mahasiswa</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
